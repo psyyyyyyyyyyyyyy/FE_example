@@ -1,0 +1,162 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e1e5e9;
+}
+
+.header h2 {
+  margin: 0 0 1rem 0;
+  color: #2c3e50;
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.count {
+  font-size: 1rem;
+  color: #6c757d;
+  font-weight: 400;
+}
+
+.mediaFilter {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mediaBtn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  background-color: #f8f9fa;
+  color: #495057;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mediaBtn:hover {
+  background-color: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.mediaBtn.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.postGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* 미디어 중심 레이아웃을 위한 추가 조정 */
+@media (min-width: 768px) {
+  .postGrid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .postGrid {
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  }
+}
+
+.empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #6c757d;
+}
+
+.emptyIcon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.empty h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+  color: #495057;
+}
+
+.empty p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .postGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .header h2 {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0.5rem;
+  }
+
+  .postGrid {
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .header {
+    border-bottom-color: #4a5568;
+  }
+
+  .header h2 {
+    color: #ffffff;
+  }
+
+  .count {
+    color: #a0aec0;
+  }
+
+  .mediaBtn {
+    background-color: #4a5568;
+    color: #cbd5e0;
+    border-color: #718096;
+  }
+
+  .mediaBtn:hover {
+    background-color: #718096;
+    border-color: #a0aec0;
+  }
+
+  .mediaBtn.active {
+    background-color: #3182ce;
+    border-color: #3182ce;
+  }
+
+  .empty {
+    color: #a0aec0;
+  }
+
+  .empty h3 {
+    color: #cbd5e0;
+  }
+}
