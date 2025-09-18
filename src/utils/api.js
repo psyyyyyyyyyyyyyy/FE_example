@@ -1,5 +1,5 @@
 // API Base URL
-const API_BASE_URL = "http://localhost:8080/api";
+const API_BASE_URL = "https://example-6zkg.onrender.com/api";
 
 // API 호출을 위한 유틸리티 함수들
 class ApiService {
@@ -220,7 +220,7 @@ export class FileAPI {
 
   // 파일 URL 생성 (다운로드/조회용)
   static getFileUrl(fileName) {
-    return `${API_BASE_URL}/files/${fileName}`;
+    return `https://example-6zkg.onrender.com/api/files/${fileName}`;
   }
 }
 
