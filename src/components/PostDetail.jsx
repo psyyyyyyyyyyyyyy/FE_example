@@ -1,7 +1,13 @@
 import { useState, useRef } from "react";
 import styles from "./PostDetail.module.css";
 
-const PostDetail = ({ post, onClose, onToggleLike, onAddComment }) => {
+const PostDetail = ({
+  post,
+  onClose,
+  onToggleLike,
+  onAddComment,
+  onDeletePost,
+}) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [commentText, setCommentText] = useState("");
@@ -86,6 +92,13 @@ const PostDetail = ({ post, onClose, onToggleLike, onAddComment }) => {
     }
   };
 
+  const handleDeletePost = () => {
+    if (window.confirm("정말로 이 게시물을 삭제하시겠습니까?")) {
+      onDeletePost?.(post.id);
+      onClose();
+    }
+  };
+
   return (
     <div className={styles.overlay} onClick={handleBackdropClick}>
       <div className={styles.modal}>
@@ -102,9 +115,18 @@ const PostDetail = ({ post, onClose, onToggleLike, onAddComment }) => {
               <span className={styles.date}>{formatDate(post.createdAt)}</span>
             </div>
           </div>
-          <button className={styles.closeBtn} onClick={onClose}>
-            ✕
-          </button>
+          <div className={styles.headerRight}>
+            <button
+              className={styles.deleteBtn}
+              onClick={handleDeletePost}
+              title="게시물 삭제"
+            >
+              🗑️
+            </button>
+            <button className={styles.closeBtn} onClick={onClose}>
+              ✕
+            </button>
+          </div>
         </div>
 
         <div className={styles.content}>

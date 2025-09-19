@@ -208,6 +208,25 @@ function App() {
     }
   };
 
+  const handleDeletePost = async (postId) => {
+    try {
+      await PostAPI.deletePost(postId);
+
+      // 로컬 상태에서 게시물 제거
+      setPosts((prev) => prev.filter((post) => post.id !== postId));
+
+      // 선택된 포스트가 삭제된 포스트라면 닫기
+      if (selectedPost && selectedPost.id === postId) {
+        setSelectedPost(null);
+      }
+
+      alert("게시물이 삭제되었습니다.");
+    } catch (error) {
+      console.error("게시물 삭제 실패:", error);
+      alert("게시물 삭제에 실패했습니다.");
+    }
+  };
+
   const handleAddComment = async (postId, comment) => {
     // 로그인 확인
     if (!user) {
@@ -418,6 +437,7 @@ function App() {
           post={selectedPost}
           onClose={handleClosePostDetail}
           onToggleLike={handleToggleLike}
+          onDeletePost={handleDeletePost}
           onAddComment={handleAddComment}
         />
       )}
